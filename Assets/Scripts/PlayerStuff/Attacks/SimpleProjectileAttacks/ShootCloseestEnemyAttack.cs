@@ -24,9 +24,9 @@ public class ShootCloseestEnemyAttack : Attack
 
         if (level == 0)
         {
-            Item item = new AltProjFireTest();
+            //Item item = new AltProjFireTest();
 
-            items.Add(new ItemList(item, item.GiveName(), 1));
+            //items.Add(new ItemList(item, item.GiveName(), 1));
         }
 
         if (level == basicAttackData.maxLevel)
@@ -83,12 +83,14 @@ public class ShootCloseestEnemyAttack : Attack
                                              //Debug.Log(direction);
                                              //direction.Normalize();//*/
 
+            var direction1 = direction;
+
             var startLocal = player.transform.position;
 
             foreach (ItemList j in items)
             {
                 proj = j.item.AttackChangeProj(player1, j.stacks, proj);
-                direction = j.item.AttackDirectionMod(player1, j.stacks, direction, usedLevelData.projCount + player1.additiveProjectileModifier, i);
+                direction1 = j.item.AttackDirectionMod(player1, j.stacks, direction, usedLevelData.projCount + player1.additiveProjectileModifier, i);
                 startLocal = j.item.AttackStartLocationMod(player1, j.stacks, startLocal, usedLevelData.projCount + player1.additiveProjectileModifier, i);
             }
 
@@ -97,7 +99,7 @@ public class ShootCloseestEnemyAttack : Attack
                 j.item.AttackDirectionMod(player1, j.stacks, direction, usedLevelData.projCount + player1.additiveProjectileModifier, i);
             }*/
 
-            NetworkObject enemyNetworkObject = NetworkObjectPool.Singleton.GetNetworkObject(proj, startLocal, Quaternion.Euler(direction));
+            NetworkObject enemyNetworkObject = NetworkObjectPool.Singleton.GetNetworkObject(proj, startLocal, Quaternion.Euler(direction1));
 
             enemyNetworkObject.GetComponent<ShootClosetEnemyProj>().Initialize(playerId, levelData.damage, levelData.speed, items);//*/
             enemyNetworkObject.GetComponent<ShootClosetEnemyProj>().prefab = proj;

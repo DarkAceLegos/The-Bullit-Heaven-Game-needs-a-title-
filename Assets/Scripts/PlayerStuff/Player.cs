@@ -82,6 +82,10 @@ public class Player : NetworkBehaviour, IDataPersistence
     {
         //moveAction = InputSystem.actions.FindAction("Move");//
 
+        Item item = new OnLevelUPTestAndDieAndHit();
+
+        items.Add(new ItemList(item, item.GiveName(), 1));
+
         PlayerData playerData = GameMultiplayerConnectionAppoval.Instance.GetPlayerDataFromClientId(OwnerClientId);
         playerVisual.SetPlayerColor(GameMultiplayerConnectionAppoval.Instance.GetPlayerColor(playerData.colorId));
 

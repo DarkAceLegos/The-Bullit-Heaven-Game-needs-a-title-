@@ -48,6 +48,39 @@ public class HealingItem : Item
     }
 }
 
+public class OnLevelUPTestAndDieAndHit : Item
+{
+    public override string GiveName()
+    {
+        return "OnLevelUpTest";
+    }
+
+    public override void OnLevelUp(Player player, int level, int stacks)
+    {
+        Debug.Log("OnLevelUp");
+    }
+
+    public override void OnPlayerDie(Player player, int stacks)
+    {
+        Debug.Log("OnPlayerDie");
+
+        player.GetComponentInChildren<PlayerHealth>().changeHealth(100);
+
+        foreach(ItemList i in player.items)
+        {
+            if(i.name == GiveName())
+            {
+                player.items.Remove(i);
+            }
+        }
+    }
+
+    public override void OnHitPlayer(Player player, int stacks)
+    {
+        Debug.Log("OnHitPlayer");
+    }
+}
+
 public class OnHitTester : Item
 {
     public override string GiveName()
@@ -963,35 +996,178 @@ public class AltProjFireTest : Item
     public override Vector3 AttackDirectionMod(Player player, int stacks, Vector3 destinaton, int projCount, int whichProj)
     {
         float angularDiffence = 22.5f;
-        angularDiffence = 90 / projCount;       
+        angularDiffence = 60 / projCount;
 
-        if (projCount % 2 == 0) {
+        if (projCount % 2 == 0) 
+        {
 
-            destinaton.z += (angularDiffence / 2);
+            destinaton.z = destinaton.z + (angularDiffence / 2); //needed for tighter angles            
 
-            if (whichProj % 2 == 0) {
+            if (whichProj % 2 == 0) 
+            {
                 destinaton.z = destinaton.z + (angularDiffence * whichProj); //(destinaton.z * whichProj / projCount);
             }
-            else if (whichProj % 2 == 1) {
-                destinaton.z = destinaton.z - (angularDiffence * whichProj); //(destinaton.z * (whichProj - 1) / projCount);
+            else if (whichProj % 2 == 1) 
+            {
+                destinaton.z = destinaton.z - (angularDiffence * (whichProj + 1)); //(destinaton.z * (whichProj - 1) / projCount);
             }
         }
-        else if(projCount % 2 == 1) {
+        else if(projCount % 2 == 1) 
+        {
             if (whichProj % 2 == 0)
             {
+                //if (whichProj != 0)
+                    destinaton.z = destinaton.z + (angularDiffence * whichProj);
+            }
+            else if (whichProj % 2 == 1)
+            {
+                //if (whichProj != 0 ) 
+                    destinaton.z = destinaton.z - (angularDiffence * (whichProj + 1));                
+            }
+        }
+
+        //Debug.Log(whichProj + " " + destinaton.z + " " + projCount);
+        return destinaton;
+    }
+    
+}
+
+public class AltProjFire360 : Item
+{
+    public override string GiveName()
+    {
+        return "AltProjFire360";
+    }
+
+    public override Vector3 AttackDirectionMod(Player player, int stacks, Vector3 destinaton, int projCount, int whichProj)
+    {
+        float angularDiffence = 22.5f;
+        angularDiffence = 360 / projCount;
+
+        if (projCount % 2 == 0)
+        {
+
+            //destinaton.z = destinaton.z + (angularDiffence / 2); //needed for tighter angles            
+
+            if (whichProj % 2 == 0)
+            {
+                destinaton.z = destinaton.z + (angularDiffence * whichProj); //(destinaton.z * whichProj / projCount);
+            }
+            else if (whichProj % 2 == 1)
+            {
+                destinaton.z = destinaton.z - (angularDiffence * (whichProj + 1)); //(destinaton.z * (whichProj - 1) / projCount);
+            }
+        }
+        else if (projCount % 2 == 1)
+        {
+            if (whichProj % 2 == 0)
+            {
+                //if (whichProj != 0)
                 destinaton.z = destinaton.z + (angularDiffence * whichProj);
             }
             else if (whichProj % 2 == 1)
             {
-                if (whichProj != 0) 
-                    destinaton.z = destinaton.z - (angularDiffence * whichProj);                
+                //if (whichProj != 0 ) 
+                destinaton.z = destinaton.z - (angularDiffence * (whichProj + 1));
             }
         }
 
-        //Debug.Log(whichProj + " " + destinaton.z);
+        //Debug.Log(whichProj + " " + destinaton.z + " " + projCount);
         return destinaton;
     }
-    
+
+}
+
+public class AltProjFire60 : Item
+{
+    public override string GiveName()
+    {
+        return "AltProjFire60";
+    }
+
+    public override Vector3 AttackDirectionMod(Player player, int stacks, Vector3 destinaton, int projCount, int whichProj)
+    {
+        float angularDiffence = 22.5f;
+        angularDiffence = 60 / projCount;
+
+        if (projCount % 2 == 0)
+        {
+
+            destinaton.z = destinaton.z + (angularDiffence / 2); //needed for tighter angles            
+
+            if (whichProj % 2 == 0)
+            {
+                destinaton.z = destinaton.z + (angularDiffence * whichProj); //(destinaton.z * whichProj / projCount);
+            }
+            else if (whichProj % 2 == 1)
+            {
+                destinaton.z = destinaton.z - (angularDiffence * (whichProj + 1)); //(destinaton.z * (whichProj - 1) / projCount);
+            }
+        }
+        else if (projCount % 2 == 1)
+        {
+            if (whichProj % 2 == 0)
+            {
+                //if (whichProj != 0)
+                destinaton.z = destinaton.z + (angularDiffence * whichProj);
+            }
+            else if (whichProj % 2 == 1)
+            {
+                //if (whichProj != 0 ) 
+                destinaton.z = destinaton.z - (angularDiffence * (whichProj + 1));
+            }
+        }
+
+        //Debug.Log(whichProj + " " + destinaton.z + " " + projCount);
+        return destinaton;
+    }
+
+}
+
+public class AltProjFire180 : Item
+{
+    public override string GiveName()
+    {
+        return "AltProjFire180";
+    }
+
+    public override Vector3 AttackDirectionMod(Player player, int stacks, Vector3 destinaton, int projCount, int whichProj)
+    {
+        float angularDiffence = 22.5f;
+        angularDiffence = 180 / projCount;
+
+        if (projCount % 2 == 0)
+        {
+
+            destinaton.z = destinaton.z + (angularDiffence / 2); //needed for tighter angles            
+
+            if (whichProj % 2 == 0)
+            {
+                destinaton.z = destinaton.z + (angularDiffence * whichProj); //(destinaton.z * whichProj / projCount);
+            }
+            else if (whichProj % 2 == 1)
+            {
+                destinaton.z = destinaton.z - (angularDiffence * (whichProj + 1)); //(destinaton.z * (whichProj - 1) / projCount);
+            }
+        }
+        else if (projCount % 2 == 1)
+        {
+            if (whichProj % 2 == 0)
+            {
+                //if (whichProj != 0)
+                destinaton.z = destinaton.z + (angularDiffence * whichProj);
+            }
+            else if (whichProj % 2 == 1)
+            {
+                //if (whichProj != 0 ) 
+                destinaton.z = destinaton.z - (angularDiffence * (whichProj + 1));
+            }
+        }
+
+        //Debug.Log(whichProj + " " + destinaton.z + " " + projCount);
+        return destinaton;
+    }
+
 }
 
 public class EnemyDeathEffect : Item

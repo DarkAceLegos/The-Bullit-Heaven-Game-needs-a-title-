@@ -24,5 +24,10 @@ public class EnemyAttack_Melee : NetworkBehaviour
 
         lastAttackTime = Time.time;
         playerHealth.changeHealth((int)((-damage) * playerHealth.transform.root.GetComponent<Player>().enemyDamageModifier)); // need to check
+
+        foreach (ItemList i in playerHealth.transform.root.GetComponent<Player>().items)
+        {
+            i.item.OnHitPlayer(playerHealth.transform.root.GetComponent<Player>(), i.stacks);
+        }
     }
 }

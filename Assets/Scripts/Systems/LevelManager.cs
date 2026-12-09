@@ -57,6 +57,11 @@ public class LevelManager : NetworkBehaviour
 
         //OnLevelUp
 
+        foreach (ItemList i in Player.LoaclInstance.items)
+        {
+            i.item.OnLevelUp(Player.LoaclInstance, level, i.stacks); //check if just clients get onlevelup
+        }
+
         SyncExpRpc(experiance);
         SyncLevelRpc(level);
     }

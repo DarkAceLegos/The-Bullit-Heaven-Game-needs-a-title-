@@ -118,12 +118,23 @@ public class PlayerHealth : NetworkBehaviour
             heathChange = currentHeath, //the event to have health bar lisin to
         });
 
-        ShowHeathChangeRpc(currentHeath);
-
-        if (currentHeath == 0) 
+        if (currentHeath == 0)
         {
-            Die();
-        }//*/
+            foreach (ItemList i in GetComponentInParent<Player>().items)
+            {
+                i.item.OnPlayerDie(GetComponentInParent<Player>(), i.stacks);
+            }
+        }
+
+        ShowHeathChangeRpc(currentHeath);        
+
+        //Debug.Log(currentHeath);
+
+        if (currentHeath == 0)
+        {
+                Die();
+        }
+        //*/
     }
 
     private void Die()
