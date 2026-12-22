@@ -472270,6 +472270,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5ed58a0c8919ad348ad47a07055ecf2a, type: 2}
   - {fileID: 11400000, guid: 130274ccb4a65ea448392ce47a76f498, type: 2}
   - {fileID: 11400000, guid: fd1858783aa89e04ca098ba32dbb8548, type: 2}
+  - {fileID: 11400000, guid: 5cd1efb477b86db489fb4e048fc60b23, type: 2}
   deathTime: 1800
   miniBossSpawn: 480
   spawnedEnemies: []
@@ -472285,6 +472286,7 @@ MonoBehaviour:
   - {fileID: 1353118902356978076, guid: 834ad36fc146d9a47b13f8a42245c929, type: 3}
   - {fileID: 1353118902356978076, guid: dde90c403eba4be46a3a4eefa0e4de9a, type: 3}
   - {fileID: 5682771613856766798, guid: 84d96e5be63f1fd4388ca0f86d252f50, type: 3}
+  - {fileID: 7643271203608482145, guid: 1412d847bc099b5458133a39474ad02f, type: 3}
 --- !u!4 &797258132
 Transform:
   m_ObjectHideFlags: 0
@@ -473822,6 +473824,8 @@ MonoBehaviour:
   - Prefab: {fileID: 1353118902356978076, guid: dde90c403eba4be46a3a4eefa0e4de9a, type: 3}
     PrewarmCount: 100
   - Prefab: {fileID: 1353118902356978076, guid: e9ec1e776000c174993437680963739c, type: 3}
+    PrewarmCount: 100
+  - Prefab: {fileID: 7643271203608482145, guid: 1412d847bc099b5458133a39474ad02f, type: 3}
     PrewarmCount: 100
 --- !u!4 &1368900658
 Transform:

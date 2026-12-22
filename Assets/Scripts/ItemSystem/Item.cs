@@ -1193,3 +1193,18 @@ public class EnemyDeathEffect : Item
         enemyNetworkObject.Spawn(true);
     }
 }
+
+public class ThornProjOnHitEffect : Item
+{
+    public override string GiveName()
+    {
+        return "ThornProjOnHitEffect";
+    }
+
+    public override void OnHitPlayer(Player player, int stacks)
+    {
+        player.TryGetComponent(out NetworkObject networkObject);
+
+        player.GetComponentInChildren<ThornsAttack>().Tick(networkObject, 0, true);
+    }
+}
